@@ -184,7 +184,6 @@ function logicGrid() {
         ${isLogico ? "Enigma" : "Rebus"} ${R.n} di ${C.totale}
       </p>
 
-     /* ${!isLogico ? `<div class="rebus">${toks}</div>` : ""} */
 
       <p class="schema">${R.schema}</p>
       <p class="caption">${R.caption}</p>
