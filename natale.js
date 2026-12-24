@@ -169,7 +169,7 @@ function logicGrid() {
   `;
 }
 
-  function roundCard() {
+/*  function roundCard() {
   const isLogico = R.tipo === "logico";
 
   const toks = R.rebus.map((t) =>
@@ -206,10 +206,49 @@ function logicGrid() {
 
       <p id="fb" aria-live="polite"></p>
       <ul id="hints"></ul>
+     <button type="button" class="ghost" id="hintbtn"></button>
+    </section>
+ `;
+ } */
+
+
+function roundCard() {
+  const isLogico = R.tipo === "logico";
+
+  return `
+    <section class="card" id="roundcard">
+      <p class="label">
+        Enigma ${R.n} di ${C.totale}
+      </p>
+
+      <p class="caption">${R.caption}</p>
+
+      ${isLogico ? logicGrid() : ""}
+
+      <form id="form" autocomplete="off">
+        <input
+          type="text"
+          id="answer"
+          placeholder="La soluzione…"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          aria-label="Soluzione dell'enigma"
+        >
+        <button type="submit">Controlla</button>
+      </form>
+
+      <p id="fb" aria-live="polite"></p>
+      <ul id="hints"></ul>
       <button type="button" class="ghost" id="hintbtn"></button>
     </section>
   `;
 }
+
+
+
+
   
  // function roundCard() {
 //${isLogico ? logicGrid() : ""}
