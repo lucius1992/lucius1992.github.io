@@ -3,13 +3,7 @@
   const C = window.CONFIG;
   const R = window.ROUND;           // presente solo nelle pagine dei rebus
   const $ = (s) => document.querySelector(s);
-  const giocatore = localStorage.getItem("giocatore");
 
-const foto = giocatore === "Erika"
-  ? "foto_E.jpg"
-  : "foto_A.jpg";
-
-document.querySelector("#foto").src = foto;
   
   /* --- testi comuni --- */
   const nomi = $("#nomi"); if (nomi) nomi.textContent = C.nomi;
@@ -46,22 +40,33 @@ document.querySelector("#foto").src = foto;
     return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
   }
 
-  function giftCard() {
-    const g = R.regalo;
-   const giocatore = localStorage.getItem("giocatore");
+function giftCard() {
+  const g = R.regalo;
 
-const immagine = R.n === 5
-  ? (giocatore === "nome1" ? "foto_1.jpg" : "foto_2.jpg")
-  : g.img;
+  let immagine = g.img;
 
-const img = immagine
-  ? '<img class="gimg" src="' + immagine + '" alt="" onerror="this.remove()">'
-  : "";
-    return '<article class="card gift' + (fresh ? " hl" : "") + '">' +
-      '<div class="gemoji">' + g.emoji + '</div>' +
-      '<p class="glabel">Regalo ' + R.n + ' di ' + C.totale + '</p>' +
-      '<h2>' + g.titolo + '</h2><p>' + g.testo + '</p>' + img + '</article>';
+  // Fotografia personalizzata per il rebus 5
+  if (R.n === 5) {
+    const giocatore = localStorage.getItem("giocatore");
+
+    immagine = giocatore === "Erika"
+      ? "foto_E.jpg"
+      : "foto_A.jpg";
   }
+
+  const img = immagine
+    ? '<img class="gimg" src="' + immagine +
+      '" alt="" onerror="this.remove()">'
+    : "";
+
+  return '<article class="card gift' +
+    (fresh ? " hl" : "") + '">' +
+    '<div class="gemoji">' + g.emoji + '</div>' +
+    '<p class="glabel">Regalo ' + R.n +
+    ' di ' + C.totale + '</p>' +
+    '<h2>' + g.titolo + '</h2><p>' +
+    g.testo + '</p>' + img + '</article>';
+}
 
   function afterCard() {
     if (R.n >= C.totale) {
