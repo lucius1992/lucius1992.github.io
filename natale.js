@@ -3,7 +3,14 @@
   const C = window.CONFIG;
   const R = window.ROUND;           // presente solo nelle pagine dei rebus
   const $ = (s) => document.querySelector(s);
+  const giocatore = localStorage.getItem("giocatore");
 
+const foto = giocatore === "Erika"
+  ? "foto_E.jpg"
+  : "foto_A.jpg";
+
+document.querySelector("#foto").src = foto;
+  
   /* --- testi comuni --- */
   const nomi = $("#nomi"); if (nomi) nomi.textContent = C.nomi;
   const foot = $("#footer"); if (foot) foot.textContent = "Fatto a mano con ❤️ da " + C.firma;
