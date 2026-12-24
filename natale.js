@@ -229,6 +229,7 @@ function logicGrid() {
   }
 
   function bindRound() {
+    initLogicGrid();
     const form = $("#form"), input = $("#answer"), fb = $("#fb");
     const hintBtn = $("#hintbtn"), hints = $("#hints"), card = $("#roundcard");
 
