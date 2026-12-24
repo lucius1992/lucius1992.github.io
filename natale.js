@@ -120,8 +120,8 @@ function initLogicGrid() {
 
 function logicGrid() {
   const people = ["Anna", "Bea", "Carla"];
-  const items = ["Calzini", "Reggiseno", "Pigiama"];
-  const colors = ["Rosso", "Nero", "Bianco"];
+  const items = ["Cal", "Reg", "Pig"];
+  const colors = ["Ros", "Ner", "Bia"];
 
   function makeGrid(title, columns, key) {
     return `
