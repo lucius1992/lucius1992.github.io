@@ -60,7 +60,36 @@
     return '<p class="center small">Aspetta il prossimo messaggio 😉</p>';
   }
 
+function initLogicGrid() {
+  const grid = document.querySelector(".logic-grids");
+  if (!grid) return;
 
+  grid.addEventListener("click", e => {
+    const cell = e.target.closest(".grid-cell");
+
+    if (cell) {
+      const current = cell.dataset.state;
+
+      if (!current) {
+        cell.dataset.state = "yes";
+        cell.textContent = "✓";
+      } else if (current === "yes") {
+        cell.dataset.state = "no";
+        cell.textContent = "✕";
+      } else {
+        cell.dataset.state = "";
+        cell.textContent = "";
+      }
+    }
+
+    if (e.target.id === "resetgrid") {
+      grid.querySelectorAll(".grid-cell").forEach(cell => {
+        cell.dataset.state = "";
+        cell.textContent = "";
+      });
+    }
+  });
+}
 
 function logicGrid() {
   const people = ["Anna", "Bea", "Carla"];
