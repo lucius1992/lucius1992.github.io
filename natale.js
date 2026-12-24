@@ -48,7 +48,15 @@ document.querySelector("#foto").src = foto;
 
   function giftCard() {
     const g = R.regalo;
-    const img = g.img ? '<img class="gimg" src="' + g.img + '" alt="" onerror="this.remove()">' : "";
+   const giocatore = localStorage.getItem("giocatore");
+
+const immagine = R.n === 5
+  ? (giocatore === "nome1" ? "foto_1.jpg" : "foto_2.jpg")
+  : g.img;
+
+const img = immagine
+  ? '<img class="gimg" src="' + immagine + '" alt="" onerror="this.remove()">'
+  : "";
     return '<article class="card gift' + (fresh ? " hl" : "") + '">' +
       '<div class="gemoji">' + g.emoji + '</div>' +
       '<p class="glabel">Regalo ' + R.n + ' di ' + C.totale + '</p>' +
