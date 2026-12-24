@@ -10,7 +10,7 @@
   const intro = $("#intro");
   if (intro && !R) {
     intro.textContent = "Ho nascosto i vostri regali dietro " + C.totale +
-      " rebus. Non sono semplici: ogni simbolo vale una parola, poi si toglie, si aggiunge o si cambia qualche lettera. Ogni risposta giusta apre un regalo. Gli indizi ci sono, usateli senza vergogna.";
+      " rebus. Non sono semplici vi avverto. Ogni risposta giusta apre un regalo. Gli indizi ci sono, usateli con vergogna.";
   }
 
   /* --- neve --- */
