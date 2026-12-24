@@ -60,28 +60,119 @@
     return '<p class="center small">Aspetta il prossimo messaggio 😉</p>';
   }
 
-  function roundCard() {
-    const toks = R.rebus.map((t) => '<span class="tok' + (/^[−+]|→/.test(t) ? " op" : "") + '">' + t + '</span>').join("");
-    return '<section class="card" id="roundcard">' +
-      '<p class="label">Rebus ' + R.n + ' di ' + C.totale + '</p>' +
-      '<div class="rebus">' + toks + '</div>' +
-      '<p class="schema">' + R.schema + '</p>' +
-      '<p class="caption">' + R.caption + '</p>' +
-      '<details class="legend"><summary>Come si legge</summary><ul>' +
-        '<li>Ogni simbolo o parola vale la parola che rappresenta.</li>' +
-        '<li><b>−XYZ</b>: togli quelle lettere dalla fine della parola.</li>' +
-        '<li><b>+XYZ</b>: aggiungile in fondo.</li>' +
-        '<li><b>E→A</b>: cambia la lettera E con la A.</li>' +
-        '<li>Poi leggi tutto di fila: il risultato è la soluzione.</li></ul></details>' +
-      '<form id="form" autocomplete="off">' +
-        '<input type="text" id="answer" placeholder="La soluzione…" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Soluzione del rebus">' +
-        '<button type="submit">Controlla</button>' +
-      '</form>' +
-      '<p id="fb" aria-live="polite"></p>' +
-      '<ul id="hints"></ul>' +
-      '<button type="button" class="ghost" id="hintbtn"></button>' +
-      '</section>';
+
+
+function logicGrid() {
+  const people = ["Anna", "Bea", "Carla"];
+  const items = ["Calzini", "Reggiseno", "Pigiama"];
+  const colors = ["Rosso", "Nero", "Bianco"];
+
+  function makeGrid(title, columns, key) {
+    return `
+      <div class="logic-grid-group">
+        <h3>${title}</h3>
+        <table class="logic-grid">
+          <thead>
+            <tr>
+              <th></th>
+              ${columns.map(c => `<th>${c}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${people.map(person => `
+              <tr>
+                <th>${person}</th>
+                ${columns.map((col, i) => `
+                  <td>
+                    <button
+                      type="button"
+                      class="grid-cell"
+                      data-grid="${key}"
+                      data-person="${person}"
+                      data-value="${col}"
+                      aria-label="${person} - ${col}"
+                    ></button>
+                  </td>
+                `).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
   }
+
+  return `
+    <div class="logic-grids">
+      ${makeGrid("Articoli", items, "items")}
+      ${makeGrid("Colori", colors, "colors")}
+      <button type="button" class="ghost" id="resetgrid">
+        Azzera griglia
+      </button>
+    </div>
+  `;
+}
+
+  function roundCard() {
+  const isLogico = R.tipo === "logico";
+
+  const toks = R.rebus.map((t) =>
+    '<span class="tok' +
+    (/^[−+]|→/.test(t) ? " op" : "") +
+    '">' + t + '</span>'
+  ).join("");
+
+  return `
+    <section class="card" id="roundcard">
+      <p class="label">
+        ${isLogico ? "Enigma" : "Rebus"} ${R.n} di ${C.totale}
+      </p>
+
+      ${!isLogico ? `<div class="rebus">${toks}</div>` : ""}
+
+      <p class="schema">${R.schema}</p>
+      <p class="caption">${R.caption}</p>
+
+      ${isLogico ? logicGrid() : ""}
+
+      <form id="form" autocomplete="off">
+        <input
+          type="text"
+          id="answer"
+          placeholder="La soluzione…"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          aria-label="Soluzione dell'enigma"
+        >
+        <button type="submit">Controlla</button>
+      </form>
+
+      <p id="fb" aria-live="polite"></p>
+      <ul id="hints"></ul>
+      <button type="button" class="ghost" id="hintbtn"></button>
+    </section>
+  `;
+}
+  
+ // function roundCard() {
+//${isLogico ? logicGrid() : ""}
+//    const toks = R.rebus.map((t) => '<span class="tok' + (/^[−+]|→/.test(t) ? " op" : "") + '">' + t + '</span>').join("");
+//    return '<section class="card" id="roundcard">' +
+//      '<p class="label">Rebus ' + R.n + ' di ' + C.totale + '</p>' +
+//      '<div class="rebus">' + toks + '</div>' +
+//      '<p class="schema">' + R.schema + '</p>' +
+//      '<p class="caption">' + R.caption + '</p>' + +
+//      '<form id="form" autocomplete="off">' +
+//        '<input type="text" id="answer" placeholder="La soluzione…" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Soluzione del rebus">' +
+//        '<button type="submit">Controlla</button>' +
+//      '</form>' +
+//      '<p id="fb" aria-live="polite"></p>' +
+//      '<ul id="hints"></ul>' +
+//      '<button type="button" class="ghost" id="hintbtn"></button>' +
+//      '</section>';
+//  }
 
   function render() {
     app.innerHTML = solved ? giftCard() + afterCard() : roundCard();
