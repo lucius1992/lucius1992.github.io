@@ -82,33 +82,40 @@ function giftCard() {
 
 function initLogicGrid() {
   const grid = document.querySelector(".logic-grids");
-  if (!grid) return;
+  if (!grid) {
+    console.log("Griglia non trovata");
+    return;
+  }
 
-  grid.addEventListener("click", e => {
-    const cell = e.target.closest(".grid-cell");
+  console.log("Griglia trovata!");
 
-    if (cell) {
-      const current = cell.dataset.state;
+  grid.querySelectorAll(".grid-cell").forEach(cell => {
+    cell.addEventListener("click", function () {
+      const current = this.dataset.state;
 
       if (!current) {
-        cell.dataset.state = "yes";
-        cell.textContent = "✓";
+        this.dataset.state = "yes";
+        this.textContent = "✓";
       } else if (current === "yes") {
-        cell.dataset.state = "no";
-        cell.textContent = "✕";
+        this.dataset.state = "no";
+        this.textContent = "✕";
       } else {
-        cell.dataset.state = "";
-        cell.textContent = "";
+        this.dataset.state = "";
+        this.textContent = "";
       }
-    }
+    });
+  });
 
-    if (e.target.id === "resetgrid") {
+  const reset = document.querySelector("#resetgrid");
+
+  if (reset) {
+    reset.addEventListener("click", function () {
       grid.querySelectorAll(".grid-cell").forEach(cell => {
         cell.dataset.state = "";
         cell.textContent = "";
       });
-    }
-  });
+    });
+  }
 }
 
 function logicGrid() {
