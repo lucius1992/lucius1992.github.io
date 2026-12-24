@@ -10,7 +10,7 @@
   const intro = $("#intro");
   if (intro && !R) {
     intro.textContent = "Ho nascosto i vostri regali dietro " + C.totale +
-      " rebus. Leggi le immagini e le lettere di seguito, come suonano, e scrivi la soluzione: ogni risposta giusta apre un regalo.";
+      " rebus. Non sono semplici: ogni simbolo vale una parola, poi si toglie, si aggiunge o si cambia qualche lettera. Ogni risposta giusta apre un regalo. Gli indizi ci sono, usateli senza vergogna.";
   }
 
   /* --- neve --- */
@@ -61,12 +61,18 @@
   }
 
   function roundCard() {
-    const toks = R.rebus.map((t) => '<span class="tok">' + t + '</span>').join("");
+    const toks = R.rebus.map((t) => '<span class="tok' + (/^[−+]|→/.test(t) ? " op" : "") + '">' + t + '</span>').join("");
     return '<section class="card" id="roundcard">' +
       '<p class="label">Rebus ' + R.n + ' di ' + C.totale + '</p>' +
       '<div class="rebus">' + toks + '</div>' +
       '<p class="schema">' + R.schema + '</p>' +
       '<p class="caption">' + R.caption + '</p>' +
+      '<details class="legend"><summary>Come si legge</summary><ul>' +
+        '<li>Ogni simbolo o parola vale la parola che rappresenta.</li>' +
+        '<li><b>−XYZ</b>: togli quelle lettere dalla fine della parola.</li>' +
+        '<li><b>+XYZ</b>: aggiungile in fondo.</li>' +
+        '<li><b>E→A</b>: cambia la lettera E con la A.</li>' +
+        '<li>Poi leggi tutto di fila: il risultato è la soluzione.</li></ul></details>' +
       '<form id="form" autocomplete="off">' +
         '<input type="text" id="answer" placeholder="La soluzione…" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Soluzione del rebus">' +
         '<button type="submit">Controlla</button>' +
