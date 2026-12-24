@@ -76,6 +76,20 @@ footer{text-align:center;color:#b9ab90;font-size:.85rem;margin-top:36px}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.88);opacity:0}70%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
 
+.grid-cell[data-state="yes"] {
+  background: #d9f5df;
+  color: #16803c;
+}
+
+.grid-cell[data-state="no"] {
+  background: #fce1e1;
+  color: #c62828;
+}
+
+.logic-grid td {
+  padding: 3px;
+}
+
 /* neve e coriandoli */
 .flake{position:fixed;top:-24px;color:#fff;opacity:.7;pointer-events:none;z-index:0;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
