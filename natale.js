@@ -10,7 +10,7 @@
   const intro = $("#intro");
   if (intro && !R) {
     intro.textContent = "Ho nascosto i vostri regali dietro " + C.totale +
-      " rebus. Non sono semplici vi avverto. Ogni risposta giusta apre un regalo. Gli indizi ci sono, usateli con vergogna.";
+      " enigmi. Non sono semplici vi avverto. Ogni risposta giusta apre un regalo. Gli indizi ci sono, usateli con vergogna.";
   }
 
   /* --- neve --- */
